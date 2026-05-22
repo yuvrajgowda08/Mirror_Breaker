@@ -1,0 +1,82 @@
+/* content.css */
+#mb-detector-overlay {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  width: 260px;
+  background: rgba(8, 9, 18, 0.85);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  padding: 16px;
+  color: #fff;
+  font-family: 'Inter', -apple-system, sans-serif;
+  z-index: 999999;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+  transition: box-shadow 0.3s ease;
+  pointer-events: auto; /* changed from none so we can click to drag */
+}
+
+#mb-detector-overlay.mb-dragging {
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.6);
+  transition: none; /* disable transition for smooth dragging */
+}
+
+#mb-detector-overlay h3 {
+  margin: 0 0 12px 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: #aaa;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  cursor: move;
+  user-select: none;
+  padding-bottom: 4px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.mb-score-container {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.mb-score {
+  font-size: 32px;
+  font-weight: 700;
+  font-family: monospace;
+}
+
+.mb-level {
+  font-size: 14px;
+  font-weight: 600;
+  padding: 4px 8px;
+  border-radius: 4px;
+}
+
+.mb-signals {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.mb-signal-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+}
+
+.mb-signal-label {
+  color: #888;
+}
+
+.mb-signal-value {
+  font-family: monospace;
+  font-weight: 600;
+}
+
+/* Colors applied dynamically */
+.mb-real { color: #00ff88; text-shadow: 0 0 8px rgba(0, 255, 136, 0.4); }
+.mb-suspicious { color: #ffab00; text-shadow: 0 0 8px rgba(255, 171, 0, 0.4); }
+.mb-fake { color: #ff1744; text-shadow: 0 0 8px rgba(255, 23, 68, 0.4); }

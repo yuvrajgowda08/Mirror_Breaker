@@ -1,0 +1,110 @@
+.metrics-panel {
+  background: rgba(10, 12, 30, 0.7);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(99, 120, 255, 0.15);
+  border-radius: 20px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  overflow-y: auto;
+  max-height: 420px;
+  flex-shrink: 0;
+}
+
+.metrics-panel::-webkit-scrollbar { width: 4px; }
+.metrics-panel::-webkit-scrollbar-thumb { background: rgba(99,120,255,0.3); border-radius: 99px; }
+
+.panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.panel-title {
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  color: rgba(180,185,255,0.5);
+}
+
+.live-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #00ff88;
+  box-shadow: 0 0 8px #00ff88;
+  animation: blink-dot 1.2s ease-in-out infinite;
+}
+@keyframes blink-dot {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.3; }
+}
+
+.section-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: rgba(180,185,255,0.7);
+  margin-top: 8px;
+  margin-bottom: 3px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.section-icon { font-size: 0.85rem; }
+
+.metric-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 4px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.03);
+}
+
+.metric-label {
+  font-size: 0.7rem;
+  color: rgba(180,185,255,0.45);
+  flex-shrink: 0;
+  width: 78px;
+}
+
+.metric-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+  justify-content: flex-end;
+}
+
+.metric-bar-bg {
+  flex: 1;
+  height: 4px;
+  background: rgba(255,255,255,0.05);
+  border-radius: 99px;
+  overflow: hidden;
+  max-width: 80px;
+}
+.metric-bar-fill {
+  height: 100%;
+  border-radius: 99px;
+  transition: width 0.3s ease, background 0.3s ease;
+}
+
+.metric-value {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: rgba(230,235,255,0.85);
+  font-variant-numeric: tabular-nums;
+  min-width: 48px;
+  text-align: right;
+}
+
+.metric-unit {
+  font-size: 0.6rem;
+  color: rgba(180,185,255,0.4);
+  margin-left: 2px;
+}

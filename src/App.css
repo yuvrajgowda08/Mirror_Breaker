@@ -1,0 +1,137 @@
+.app-root {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  /* Removed overflow: hidden so small screens can scroll down instead of squishing the layout */
+}
+
+/* ── Two-column main ── */
+.app-main {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: 20px;
+  padding: 20px 24px 24px;
+  max-width: 1600px;
+  width: 100%;
+  margin: 0 auto;
+  box-sizing: border-box;
+  position: relative;
+  z-index: 1;
+}
+
+/* ── Left: video column ── */
+.col-video {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* ── Right: panels column ── */
+.col-panels {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  overflow-y: auto;
+  max-height: calc(100vh - 80px);
+  padding-bottom: 4px;
+}
+.col-panels::-webkit-scrollbar { width: 4px; }
+.col-panels::-webkit-scrollbar-thumb { background: rgba(99,120,255,0.2); border-radius: 99px; }
+
+/* ── Model loading indicator ── */
+.model-loading-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 16px;
+  background: rgba(10,12,30,0.7);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(99,120,255,0.15);
+  border-radius: 12px;
+}
+
+.model-loading-text {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.75rem;
+  color: rgba(180,185,255,0.6);
+  font-weight: 500;
+}
+
+.model-spinner {
+  width: 12px;
+  height: 12px;
+  border: 2px solid rgba(99,120,255,0.3);
+  border-top-color: #6378ff;
+  border-radius: 50%;
+  display: inline-block;
+  animation: spin 0.8s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.model-progress-track {
+  height: 3px;
+  background: rgba(99,120,255,0.1);
+  border-radius: 99px;
+  overflow: hidden;
+}
+
+.model-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #6378ff, #a259ff);
+  border-radius: 99px;
+  animation: progress-indeterminate 1.8s ease-in-out infinite;
+  transform-origin: left;
+}
+@keyframes progress-indeterminate {
+  0%   { transform: scaleX(0) translateX(0); }
+  50%  { transform: scaleX(0.6) translateX(60%); }
+  100% { transform: scaleX(0) translateX(300%); }
+}
+
+/* ── Decorative backgrounds ── */
+.bg-grid {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image:
+    linear-gradient(rgba(99,120,255,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(99,120,255,0.03) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.bg-glow-1 {
+  position: fixed;
+  top: -200px;
+  left: -200px;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(99,120,255,0.08) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.bg-glow-2 {
+  position: fixed;
+  bottom: -200px;
+  right: -100px;
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, rgba(162,89,255,0.07) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ── Responsive ── */
+@media (max-width: 900px) {
+  .app-main {
+    grid-template-columns: 1fr;
+    padding: 12px 16px 20px;
+  }
+  .col-panels { max-height: none; }
+  .header-center { display: none; }
+}

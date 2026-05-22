@@ -1,0 +1,247 @@
+/* ── LivenessPanel ─────────────────────────────────── */
+
+.liveness-panel {
+  background: rgba(10, 12, 30, 0.75);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(99, 120, 255, 0.15);
+  border-radius: 20px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transition: border-color 0.4s ease, box-shadow 0.4s ease;
+  flex-shrink: 0;
+}
+
+.liveness-panel.is-synthetic {
+  border-color: rgba(255, 23, 68, 0.45);
+  box-shadow: 0 0 28px rgba(255, 23, 68, 0.15), 0 8px 32px rgba(0,0,0,0.3);
+  animation: lp-pulse-danger 2s ease-in-out infinite;
+}
+.liveness-panel.is-suspicious {
+  border-color: rgba(255, 171, 0, 0.4);
+  box-shadow: 0 0 20px rgba(255, 171, 0, 0.1), 0 8px 32px rgba(0,0,0,0.3);
+}
+.liveness-panel.is-human {
+  border-color: rgba(0, 255, 136, 0.2);
+  box-shadow: 0 0 16px rgba(0, 255, 136, 0.06), 0 8px 32px rgba(0,0,0,0.3);
+}
+
+@keyframes lp-pulse-danger {
+  0%, 100% { box-shadow: 0 0 28px rgba(255, 23, 68, 0.15), 0 8px 32px rgba(0,0,0,0.3); }
+  50%       { box-shadow: 0 0 48px rgba(255, 23, 68, 0.35), 0 8px 32px rgba(0,0,0,0.3); }
+}
+
+/* ── Header ── */
+.liveness-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.liveness-header-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.liveness-icon {
+  font-size: 1.3rem;
+  line-height: 1;
+}
+
+.liveness-title {
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  color: rgba(180, 185, 255, 0.55);
+  text-transform: uppercase;
+}
+
+.liveness-subtitle {
+  font-size: 0.6rem;
+  color: rgba(140, 145, 200, 0.4);
+  margin-top: 2px;
+}
+
+.liveness-status-chip {
+  padding: 4px 10px;
+  border-radius: 99px;
+  font-size: 0.6rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  border: 1px solid var(--chip-color, #6378ff);
+  color: var(--chip-color, #6378ff);
+  background: color-mix(in srgb, var(--chip-color, #6378ff) 12%, transparent);
+  text-transform: uppercase;
+  transition: all 0.4s ease;
+}
+
+/* ── Alert banner ── */
+.liveness-alert {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  animation: lp-slide-in 0.3s ease;
+}
+
+@keyframes lp-slide-in {
+  from { opacity: 0; transform: translateY(-4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.liveness-alert.synthetic {
+  background: rgba(255, 23, 68, 0.1);
+  border: 1px solid rgba(255, 23, 68, 0.3);
+}
+
+.liveness-alert.suspicious {
+  background: rgba(255, 171, 0, 0.08);
+  border: 1px solid rgba(255, 171, 0, 0.25);
+}
+
+.liveness-alert-icon {
+  font-size: 1.1rem;
+  line-height: 1.2;
+  flex-shrink: 0;
+}
+
+.liveness-alert-title {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #ff1744;
+}
+
+.liveness-alert.suspicious .liveness-alert-title {
+  color: #ffab00;
+}
+
+.liveness-alert-sub {
+  font-size: 0.65rem;
+  color: rgba(200, 200, 255, 0.5);
+  margin-top: 2px;
+  line-height: 1.4;
+}
+
+/* ── Body: ring + sub-scores ── */
+.liveness-body {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+/* Ring gauge */
+.liveness-ring-wrap {
+  position: relative;
+  width: 90px;
+  height: 90px;
+  flex-shrink: 0;
+}
+
+.liveness-ring-svg {
+  width: 100%;
+  height: 100%;
+}
+
+.liveness-ring-center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.liveness-ring-val {
+  font-size: 1.55rem;
+  font-weight: 800;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  transition: color 0.4s ease;
+}
+
+.liveness-ring-lbl {
+  font-size: 0.52rem;
+  color: rgba(180, 185, 255, 0.35);
+  margin-top: 1px;
+}
+
+/* Sub-scores */
+.liveness-sub-scores {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ls-sub-row {
+  display: grid;
+  grid-template-columns: 18px 1fr 80px 26px;
+  align-items: center;
+  gap: 6px;
+}
+
+.ls-sub-icon {
+  font-size: 0.75rem;
+  text-align: center;
+}
+
+.ls-sub-label {
+  font-size: 0.65rem;
+  color: rgba(180, 185, 255, 0.5);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.ls-sub-bar-bg {
+  height: 4px;
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 99px;
+  overflow: hidden;
+}
+
+.ls-sub-bar-fill {
+  height: 100%;
+  border-radius: 99px;
+  transition: width 0.4s ease, background 0.4s ease;
+}
+
+.ls-sub-val {
+  font-size: 0.65rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  transition: color 0.4s ease;
+}
+
+/* ── Diagnostics row ── */
+.liveness-diagnostics {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  padding: 8px 10px;
+  background: rgba(255, 255, 255, 0.025);
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.ls-diag-item {
+  font-size: 0.58rem;
+  color: rgba(140, 145, 200, 0.45);
+  font-variant-numeric: tabular-nums;
+}
+
+.ls-diag-item b {
+  color: rgba(180, 185, 255, 0.65);
+  font-weight: 700;
+  margin-left: 3px;
+}
+
+.ls-diag-sep {
+  color: rgba(255, 255, 255, 0.1);
+  font-size: 0.7rem;
+}

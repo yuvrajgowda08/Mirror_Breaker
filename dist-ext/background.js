@@ -1,0 +1,1 @@
+(function(){chrome.runtime.onInstalled.addListener(()=>{console.log(`MirrorBreaker Extension installed.`)})})();
